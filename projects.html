@@ -49,17 +49,20 @@
               <li>Traced a nightly drop from ~95% passing to ~80% failing to an unannounced database change</li>
             </ul>
 
-            <h4 id="frd">Formulation R&amp;D (FRD): TypeScript Playwright, AI-assisted, in progress</h4>
+            <h4 id="frd">Formulation R&amp;D (FRD): TypeScript Playwright, AI-assisted, 22 Oct – 30 Nov 2026</h4>
             <ul>
-              <li>Directed a rebuild of the ARD design as a new TypeScript Playwright framework, carrying over its wait strategy and AI rules. Locator and action classes are composed through fixtures; specs hold no locators or logic</li>
-              <li>Converted the functional test and OQ validation documents into 42 JSON test cases (2,180 steps). 19 cases (1,108 steps) are automated so far, and a step-checking tool confirms each automated step matches its document step one to one</li>
-              <li>The suite runs nightly in about 1 hour</li>
-              <li>Logged 30 application errors and 101 differences between the documents and the app, with evidence. Every failed test captures recent server calls, errors and alerts, and known failures are linked to their defect IDs, so the daily report separates known defects from new ones</li>
+              <li>Directed a new TypeScript Playwright framework in 5½ weeks, designed from the ARD project's rules: page and action classes per module, composed through fixtures, and specs that hold no locators or logic. About 36k lines across 11 modules, 115 commits</li>
+              <li>Directed a Word-to-JSON converter that turned the vendor functional test and OQ validation documents into 42 JSON test cases (2,180 steps), wording kept exactly, with no retyping</li>
+              <li>40 of 42 test cases automated and running nightly on Jenkins, covering 87% of the steps: 72% exactly as written and 15% adapted to the app with a recorded deviation. The other 2 are blocked by the server set-up. A step-checking tool confirms every spec matches its document step one to one</li>
+              <li>Logged 45 application defects and 137 differences between the documents and the app, with request-level evidence. Each difference has a recorded decision, and the code names its ID. After a server patch I re-checked the defects: 5 were confirmed fixed and their workarounds removed</li>
+              <li>Produced a step-by-step gap analysis for stakeholders: every step marked as written, adapted, check off or not performed</li>
+              <li>Every failed test captures its last 40 requests, clicks, alerts and console errors, and known failures are linked to their defect IDs, so the daily report separates known defects from new ones</li>
+              <li>New test cases join the nightly run one a day, so a failure always points to a single change, and an app-check gate skips the suite when the server is down instead of reporting 40 failures</li>
             </ul>
 
             <h4>Environment, CI/CD and data</h4>
             <ul>
-              <li>Sole owner of the automation server (WAR deployments, post-release database changes) and the PostgreSQL test state: a documented baseline-and-restore procedure in ARD, and approved prerequisite-only database setup in FRD</li>
+              <li>Sole owner of the automation server (WAR deployments, post-release database changes) and the PostgreSQL test state: a documented baseline-and-restore procedure in ARD, and approved prerequisite-only database setup in FRD. Migrated the test environment to a new Windows 11 server by restoring the PostgreSQL tenant data</li>
               <li>Maintain two nightly Jenkins pipeline-as-code jobs, each with a pre-run application health check, JUnit publishing, report archiving and 7-day clean-up</li>
               <li>Built, with Claude Code, daily reports for both suites in one shared format, merging run results with the test plan and defect registers into per-test-case pages with step screenshots, known-defect tracking and run-to-run trends</li>
               <li>Directed AI-built performance-test data generation through the application's API: bulk records created in resumable runs, checked with read-only database queries and reported as CSV</li>
@@ -93,16 +96,25 @@
         <div class="project" id="problems-solved">
           <div class="project-content">
             <h2>Problems I've Solved</h2>
-            <p><i>Real problems from my Java Selenium work at ChemiaSoft (Angular and PrimeNG apps)</i></p>
+            <p><i>The ones that mattered most, from my test automation work at ChemiaSoft</i></p>
 
+            <h4>Java Selenium: hands-on (Angular and PrimeNG apps)</h4>
             <div class="cases">
             <div class="case">
               <h3>Slow test steps</h3>
               <dl>
-                <dt>Problem</dt><dd>Every step took too long to run.</dd>
                 <dt>Cause</dt><dd>For traceability, I'd built a write-back of each step's pass/fail and screenshot into the Excel test-case sheet. Writing to Excel on every step became the bottleneck.</dd>
                 <dt>Fix</dt><dd>Disabled the per-step Excel writing.</dd>
                 <dt>Result</dt><dd>Test cases ran about 30% faster.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>Timing failures</h3>
+              <dl>
+                <dt>Problem</dt><dd>Tests moved on while the app was still loading, and two kinds of spinner disappeared and came back.</dd>
+                <dt>Fix</dt><dd>First a FluentWait that only trusts "no spinner" after two checks in a row; then a wait that holds until preloaders clear and the app's own XHR/fetch traffic goes quiet.</dd>
+                <dt>Result</dt><dd>Only 2 fixed sleeps left in ~30k lines of code.</dd>
               </dl>
             </div>
 
@@ -115,31 +127,6 @@
             </div>
 
             <div class="case">
-              <h3>Spinners that come back</h3>
-              <dl>
-                <dt>Problem</dt><dd>Two kinds of loading spinner that disappear and then reappear, so tests moved on too early.</dd>
-                <dt>Fix</dt><dd>A FluentWait that only trusts "no spinner" after two checks in a row.</dd>
-              </dl>
-            </div>
-
-            <div class="case">
-              <h3>One-off failures</h3>
-              <dl>
-                <dt>Problem</dt><dd>Links sometimes opened a blank page; dropdowns and checkboxes didn't always take; buttons were covered or not yet clickable; elements went stale.</dd>
-                <dt>Investigation</dt><dd>On the blank pages, the page source came back empty.</dd>
-                <dt>Fix</dt><dd>A generic retry wrapper (3 tries) for each action, a repeat when the page source is empty, a JavaScript click fallback that is logged when used, and waits that ignore stale elements.</dd>
-              </dl>
-            </div>
-
-            <div class="case">
-              <h3>Stacked toast messages</h3>
-              <dl>
-                <dt>Problem</dt><dd>Several PrimeNG toasts on screen at once, so checks read the wrong one or crashed on one that had just closed.</dd>
-                <dt>Fix</dt><dd>A toast verifier that matches full or partial text, or one toast by its position, and closes them all without failing on stale ones.</dd>
-              </dl>
-            </div>
-
-            <div class="case">
               <h3>Different results on different servers</h3>
               <dl>
                 <dt>Problem</dt><dd>Admin settings differed between servers, which changed what a test saw.</dd>
@@ -148,10 +135,10 @@
             </div>
 
             <div class="case">
-              <h3>Grid columns changing order</h3>
+              <h3>Nightly pass rate collapsed overnight</h3>
               <dl>
-                <dt>Problem</dt><dd>Grid columns moved, and the app used two different grid libraries.</dd>
-                <dt>Fix</dt><dd>Cell lookups by column name and row value instead of fixed positions, with versions for both PrimeNG and Angular Material grids.</dd>
+                <dt>Problem</dt><dd>The nightly run dropped from ~95% passing to ~80% failing.</dd>
+                <dt>Cause</dt><dd>Traced to an unannounced database change, not to the tests.</dd>
               </dl>
             </div>
 
@@ -159,24 +146,34 @@
               <h3>No CI possible</h3>
               <dl>
                 <dt>Problem</dt><dd>The suite only ran from the IDE.</dd>
-                <dt>Fix</dt><dd>Repackaged it to run from a JAR, then put it on Jenkins with headless Chrome: a fixed 1920×1080 window, and file downloads enabled through a Chrome DevTools (CDP) command.</dd>
+                <dt>Fix</dt><dd>Repackaged it to run from a JAR, then put it on Jenkins with headless Chrome, with file downloads enabled through a Chrome DevTools (CDP) command.</dd>
+              </dl>
+            </div>
+            </div>
+
+            <h4>Playwright, AI-assisted: my diagnosis and decisions, code written by AI</h4>
+            <div class="cases">
+            <div class="case">
+              <h3>Safe database preconditions</h3>
+              <dl>
+                <dt>Problem</dt><dd>Some test cases need states the UI can't set quickly: role privileges, session timeouts, back-dated "delayed" records. And the back end cached some settings, so changing them between tests broke other tests.</dd>
+                <dt>Fix</dt><dd>A small, approved database utility that reads the value first, refuses to run unless exactly one row matches, logs the before and after values, and restores them after each test. Cached settings stay fixed for the whole suite, and every database change is recorded.</dd>
               </dl>
             </div>
 
             <div class="case">
-              <h3>Persistent timing failures</h3>
+              <h3>CI server couldn't run the browser</h3>
               <dl>
-                <dt>Problem</dt><dd>Tests failed because the app was still loading when the next step ran.</dd>
-                <dt>Fix</dt><dd>A wait strategy that holds execution until preloaders clear and the app's own XHR/fetch traffic goes quiet.</dd>
-                <dt>Result</dt><dd>Only 2 fixed sleeps left in ~30k lines of code.</dd>
+                <dt>Problem</dt><dd>The first Jenkins host (Windows Server 2012) couldn't start modern Chromium.</dd>
+                <dt>Fix</dt><dd>Moved to a Windows 11 automation server and migrated the app's tenant data with pg_dump and pg_restore. When the first dump format was rejected, re-dumped it with the app's own PostgreSQL 16 tools.</dd>
               </dl>
             </div>
 
             <div class="case">
-              <h3>Nightly pass rate collapsed overnight</h3>
+              <h3>23 full reruns for one test case</h3>
               <dl>
-                <dt>Problem</dt><dd>The nightly run dropped from ~95% passing to ~80% failing.</dd>
-                <dt>Cause</dt><dd>Traced to an unannounced database change, not to the tests.</dd>
+                <dt>Problem</dt><dd>One test case took 23 full runs to pass, through 7 different causes in a row.</dd>
+                <dt>Fix</dt><dd>A failure-triage process: the last 40 requests, clicks and errors captured on failure, a ~20-line failure summary, probe reruns of only the failing steps, and firm limits: stop after 2 failed fixes or 5 runs without progress.</dd>
               </dl>
             </div>
             </div>
@@ -194,11 +191,11 @@
               </li>
               <li>
                 <h3>JSON test cases</h3>
-                <p>42 test cases, one entry per document step, same numbering.</p>
+                <p>42 test cases from a Word-to-JSON converter, one entry per document step, same numbering.</p>
               </li>
               <li>
                 <h3>Automated steps</h3>
-                <p>1,108 steps automated so far, each carrying its document step number.</p>
+                <p>40 of 42 test cases automated: 72% of steps exactly as written, 15% adapted with a recorded deviation.</p>
               </li>
               <li>
                 <h3>Step checker</h3>

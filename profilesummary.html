@@ -89,10 +89,14 @@
           <li>WAR deployment</li>
         </ul>
 
-        <h2>Database</h2>
+        <h2>Database &amp; Test State</h2>
         <ul>
-          <li>PostgreSQL, MySQL, SQL</li>
-          <li>Test data baseline and restore</li>
+          <li>PostgreSQL, MySQL, SQL; JDBC with parameterized statements</li>
+          <li>Forcing app settings before a test, so results match across servers</li>
+          <li>Guarded precondition setup: read the value first, require exactly one matching row, log before and after, restore after each test</li>
+          <li>Test-state baseline and restore, as a documented procedure</li>
+          <li>Environment migration with pg_dump and pg_restore</li>
+          <li>Database validation and resets for re-runs</li>
         </ul>
 
         <h2>Reporting &amp; Logging</h2>
