@@ -93,6 +93,19 @@
           </div>
         </div>
 
+        <div class="project" id="crd">
+          <div class="project-content">
+            <span class="status-chip status-chip--running">Up next</span>
+            <h2>Chemistry R&amp;D (CRD) at ChemiaSoft</h2>
+            <p><i>Planned to start December 2026</i></p>
+            <p>
+              The third sister module after Analytical and Formulation R&amp;D. The three work in tandem:
+              an entry created in ARD can be used and tracked in FRD, modified there, and picked up in CRD.
+              That makes the hand-offs between modules as important to test as each module on its own.
+            </p>
+          </div>
+        </div>
+
         <div class="project" id="problems-solved">
           <div class="project-content">
             <h2>Problems I've Solved</h2>
@@ -224,6 +237,7 @@
               <li>Directed an Appium framework on my work framework's layered design, with Compose test tags as locators, no fixed sleeps and self-diagnosing failures. 11 of 51 app test cases are automated, all passing</li>
               <li>Designed a multi-agent Claude Code setup: the dev and test projects exchange findings through one shared folder (3 app errors, 21 UX findings, 8 test-case requests), and each fix is checked on the next release</li>
               <li>The test side runs five hook-guarded roles, including a "blind" session that explores the app like a first-time user</li>
+              <li>A "Main" session orchestrates the others and hands out tasks, with my approval before each step. Sessions are archived at about 300k tokens with a summary note, so later sessions keep the context without carrying the full history</li>
             </ul>
 
             <div class="defect">

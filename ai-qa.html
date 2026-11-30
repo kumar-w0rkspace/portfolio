@@ -30,7 +30,7 @@
           Most people use AI to write code faster. I build the system that makes AI-written test
           automation reviewable and trustworthy. That means written rules it has to follow, memory
           that carries project decisions between sessions, and a fixed loop of review, run and triage
-          before anything goes live.
+          before anything goes live. I taught myself everything on this page, by building it and fixing what broke.
         </p>
       </section>
 
@@ -62,7 +62,7 @@
             <p>Every fix and finding goes back into the rules and memory, so the same mistake isn't made twice.</p>
           </li>
         </ol>
-        <p class="loop-back">↺ back to step 01</p>
+        <p class="loop-back">↺ Step 06 feeds back into step 01: every lesson becomes a rule, and the loop runs again.</p>
       </section>
 
       <section>
@@ -95,6 +95,17 @@
           <li><strong>Blind exploratory tester:</strong> an AI session that uses the app like a brand-new user, kept away from project knowledge by hook-enforced guards</li>
           <li><strong>Audits:</strong> regular audits of the rules and memory themselves, so they stay accurate as the project grows</li>
           <li><strong>Secrets stay out:</strong> credentials are never typed into prompts, logs or tool calls</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Running AI Efficiently (in progress)</h2>
+        <p>Strong rules are what make this possible: the more clearly the work is defined, the less context and the smaller a model each task needs.</p>
+        <ul>
+          <li><strong>Orchestration:</strong> in my personal project, a "Main" session plans the work and hands tasks to the other sessions. It isn't fully autonomous yet, on purpose: I approve each hand-off before moving to full automation</li>
+          <li><strong>Saving tokens without losing context:</strong> when a session reaches about 300k tokens, it is archived and a short summary note records what happened. Later sessions read the note, and open the archive only when they need the detail</li>
+          <li><strong>Right model, right effort:</strong> I'm working on giving each kind of task its own model and effort level, so routine work costs less and quality holds where it matters</li>
+          <li><strong>Local LLM workflows:</strong> exploring what can run locally</li>
         </ul>
       </section>
 
