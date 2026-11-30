@@ -38,11 +38,14 @@
 
             <h4 id="ard">Analytical R&amp;D (ARD): Java Selenium</h4>
             <ul>
+              <li>First 8 weeks by hand, before any AI: extended the team's Java Selenium framework for an Angular/PrimeNG app across 5 modules and 15 end-to-end test cases (the framework stood at about 17k lines of code)</li>
               <li>Extended the team's Java Selenium framework for ARD: UI-map and action classes that mirror each other across 7 modules, and script classes that hold no locators</li>
+              <li>Refactored the core utility class by about 15% (2,321 → 1,978 lines) and added a shared base test class to remove repeated setup</li>
+              <li>Repackaged the suite to run from a JAR instead of only the IDE, then put it on Jenkins with headless Chrome, which is what made nightly CI possible</li>
               <li>Automated 27 end-to-end test cases (~1,100 numbered steps), each traced step by step to the Excel test plan. I hand-wrote the first 15, then scaled the rest with Claude Code under rules I approved</li>
               <li>The suite runs nightly in about 2 hours, against an estimated 3+ working days by hand</li>
               <li>Eliminated persistent timing failures with a wait strategy that holds execution until preloaders clear and the app's own XHR/fetch traffic goes quiet. Only 2 fixed sleeps remain in ~30k lines of code</li>
-              <li>Built, with Claude Code, a failure diagnosis that records where a test stopped, the element's state and the likely cause. Each failure is then sorted into app, setting, data, script or environment causes</li>
+              <li>Built, with Claude Code, a failure diagnosis that records where a test stopped, the element's state and the likely cause (failed server call, alert, spinner, hidden or missing element, stale data). Each failure is then sorted into app, setting, data, script or environment causes</li>
               <li>Traced a nightly drop from ~95% passing to ~80% failing to an unannounced database change</li>
             </ul>
 
@@ -51,14 +54,14 @@
               <li>Directed a rebuild of the ARD design as a new TypeScript Playwright framework, carrying over its wait strategy and AI rules. Locator and action classes are composed through fixtures; specs hold no locators or logic</li>
               <li>Converted the functional test and OQ validation documents into 42 JSON test cases (2,180 steps). 19 cases (1,108 steps) are automated so far, and a step-checking tool confirms each automated step matches its document step one to one</li>
               <li>The suite runs nightly in about 1 hour</li>
-              <li>Logged 30 application errors and 101 differences between the documents and the app, with evidence. Known failures are linked to their defect IDs, so the daily report separates known defects from new ones</li>
+              <li>Logged 30 application errors and 101 differences between the documents and the app, with evidence. Every failed test captures recent server calls, errors and alerts, and known failures are linked to their defect IDs, so the daily report separates known defects from new ones</li>
             </ul>
 
             <h4>Environment, CI/CD and data</h4>
             <ul>
-              <li>Sole owner of the automation server (WAR deployments, post-release database changes) and the PostgreSQL test state, with a documented baseline-and-restore procedure</li>
+              <li>Sole owner of the automation server (WAR deployments, post-release database changes) and the PostgreSQL test state: a documented baseline-and-restore procedure in ARD, and approved prerequisite-only database setup in FRD</li>
               <li>Maintain two nightly Jenkins pipeline-as-code jobs, each with a pre-run application health check, JUnit publishing, report archiving and 7-day clean-up</li>
-              <li>Built, with Claude Code, daily reports for both suites in one shared format: per-test-case pages with step screenshots, known-defect tracking and run-to-run trends</li>
+              <li>Built, with Claude Code, daily reports for both suites in one shared format, merging run results with the test plan and defect registers into per-test-case pages with step screenshots, known-defect tracking and run-to-run trends</li>
               <li>Directed AI-built performance-test data generation through the application's API: bulk records created in resumable runs, checked with read-only database queries and reported as CSV</li>
             </ul>
 
@@ -69,10 +72,13 @@
             </ul>
             <a class="section-link" href="ai-qa.html">How I work with AI</a>
 
-            <h4 id="mes">MES (manufacturing execution system): Java Selenium, by hand, no AI</h4>
+            <h4 id="mes">MES (manufacturing execution system), Feb – Apr 2026: Java Selenium, by hand, no AI</h4>
             <ul>
-              <li>Hand-wrote about two-thirds of a 56-test Selenium/TestNG suite (~1,260 steps) for the packaging, warehouse and plant-maintenance flows, extending the team's existing framework</li>
-              <li>Automated multi-role workflows with e-signature steps, IDs passed between tests from toast messages, MySQL resets for re-runs, Excel result sheets and PDF label checks</li>
+              <li>Co-developed the Selenium/TestNG suite for the Packaging and Warehouse apps (56 test cases, ~1,260 steps), starting from a framework a teammate had built for another project and working on it in parallel with him, before moving on to ARD</li>
+              <li>Designed and automated 11 end-to-end test cases: Master Record return, new version, clone, search and discard; warehouse line clearance across batches; skipping, cancelling and rejecting line clearance; spilled-material dispensing; dispensing-note cancellation; login and password change</li>
+              <li>Built the Warehouse and Packaging Material action and locator layers (~3.6k lines), including multi-role approval chains (Supervisor → Reviewer → QA Manager), and checked data flowing between the apps: dispensing notes created in Packaging and used in Warehouse</li>
+              <li>Set up 37 per-feature TestNG suites, so each module can run on its own</li>
+              <li>The suite covers e-signature steps, IDs passed between tests from toast messages, MySQL resets for re-runs, Excel result sheets and PDF label checks</li>
               <li>Built multi-user login load tests in JMeter, with AI guidance</li>
             </ul>
 
@@ -81,6 +87,132 @@
               Extent Reports, Log4j2, Apache POI, JMeter (basic)<br />
               <strong>Working knowledge (AI-assisted):</strong> TypeScript, Playwright, Playwright MCP, Claude Code
             </p>
+          </div>
+        </div>
+
+        <div class="project" id="problems-solved">
+          <div class="project-content">
+            <h2>Problems I've Solved</h2>
+            <p><i>Real problems from my Java Selenium work at ChemiaSoft (Angular and PrimeNG apps)</i></p>
+
+            <div class="cases">
+            <div class="case">
+              <h3>Slow test steps</h3>
+              <dl>
+                <dt>Problem</dt><dd>Every step took too long to run.</dd>
+                <dt>Cause</dt><dd>For traceability, I'd built a write-back of each step's pass/fail and screenshot into the Excel test-case sheet. Writing to Excel on every step became the bottleneck.</dd>
+                <dt>Fix</dt><dd>Disabled the per-step Excel writing.</dd>
+                <dt>Result</dt><dd>Test cases ran about 30% faster.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>Typed values not registering</h3>
+              <dl>
+                <dt>Problem</dt><dd>Text typed into some Angular fields didn't register with the app.</dd>
+                <dt>Fix</dt><dd>A fallback that sets the value with JavaScript, fires the input and change events, then waits until the field really holds the value.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>Spinners that come back</h3>
+              <dl>
+                <dt>Problem</dt><dd>Two kinds of loading spinner that disappear and then reappear, so tests moved on too early.</dd>
+                <dt>Fix</dt><dd>A FluentWait that only trusts "no spinner" after two checks in a row.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>One-off failures</h3>
+              <dl>
+                <dt>Problem</dt><dd>Links sometimes opened a blank page; dropdowns and checkboxes didn't always take; buttons were covered or not yet clickable; elements went stale.</dd>
+                <dt>Investigation</dt><dd>On the blank pages, the page source came back empty.</dd>
+                <dt>Fix</dt><dd>A generic retry wrapper (3 tries) for each action, a repeat when the page source is empty, a JavaScript click fallback that is logged when used, and waits that ignore stale elements.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>Stacked toast messages</h3>
+              <dl>
+                <dt>Problem</dt><dd>Several PrimeNG toasts on screen at once, so checks read the wrong one or crashed on one that had just closed.</dd>
+                <dt>Fix</dt><dd>A toast verifier that matches full or partial text, or one toast by its position, and closes them all without failing on stale ones.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>Different results on different servers</h3>
+              <dl>
+                <dt>Problem</dt><dd>Admin settings differed between servers, which changed what a test saw.</dd>
+                <dt>Fix</dt><dd>Database setup over JDBC (parameterized PostgreSQL statements) that forces the settings a test needs before it runs.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>Grid columns changing order</h3>
+              <dl>
+                <dt>Problem</dt><dd>Grid columns moved, and the app used two different grid libraries.</dd>
+                <dt>Fix</dt><dd>Cell lookups by column name and row value instead of fixed positions, with versions for both PrimeNG and Angular Material grids.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>No CI possible</h3>
+              <dl>
+                <dt>Problem</dt><dd>The suite only ran from the IDE.</dd>
+                <dt>Fix</dt><dd>Repackaged it to run from a JAR, then put it on Jenkins with headless Chrome: a fixed 1920×1080 window, and file downloads enabled through a Chrome DevTools (CDP) command.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>Persistent timing failures</h3>
+              <dl>
+                <dt>Problem</dt><dd>Tests failed because the app was still loading when the next step ran.</dd>
+                <dt>Fix</dt><dd>A wait strategy that holds execution until preloaders clear and the app's own XHR/fetch traffic goes quiet.</dd>
+                <dt>Result</dt><dd>Only 2 fixed sleeps left in ~30k lines of code.</dd>
+              </dl>
+            </div>
+
+            <div class="case">
+              <h3>Nightly pass rate collapsed overnight</h3>
+              <dl>
+                <dt>Problem</dt><dd>The nightly run dropped from ~95% passing to ~80% failing.</dd>
+                <dt>Cause</dt><dd>Traced to an unannounced database change, not to the tests.</dd>
+              </dl>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project" id="traceability">
+          <div class="project-content">
+            <h2>Step-Level Traceability</h2>
+            <p><i>How a validation document step becomes an automated, reported step (Formulation R&amp;D)</i></p>
+            <ol class="loop">
+              <li>
+                <h3>Validation documents</h3>
+                <p>Functional test and OQ scripts: 2,180 numbered steps.</p>
+              </li>
+              <li>
+                <h3>JSON test cases</h3>
+                <p>42 test cases, one entry per document step, same numbering.</p>
+              </li>
+              <li>
+                <h3>Automated steps</h3>
+                <p>1,108 steps automated so far, each carrying its document step number.</p>
+              </li>
+              <li>
+                <h3>Step checker</h3>
+                <p>A tool confirms every automated step matches its document step one to one.</p>
+              </li>
+              <li>
+                <h3>Nightly run</h3>
+                <p>Each step is logged with a screenshot; failures capture recent server calls, errors and alerts.</p>
+              </li>
+              <li>
+                <h3>Daily report</h3>
+                <p>Per-test-case pages, with known failures linked to their defect IDs.</p>
+              </li>
+            </ol>
           </div>
         </div>
 
@@ -96,6 +228,23 @@
               <li>Designed a multi-agent Claude Code setup: the dev and test projects exchange findings through one shared folder (3 app errors, 21 UX findings, 8 test-case requests), and each fix is checked on the next release</li>
               <li>The test side runs five hook-guarded roles, including a "blind" session that explores the app like a first-time user</li>
             </ul>
+
+            <div class="defect">
+              <figure>
+                <img src="resources/defect-err-01-crop.png" alt="Lift history sheet with This month selected, while the empty-state text says: Try This month or All" width="540" height="310" loading="lazy" />
+                <figcaption>ERR-01 evidence, app v0.1.4</figcaption>
+              </figure>
+              <div>
+                <h4>One defect, start to finish</h4>
+                <p>The empty lift-history sheet told the user to "Try This month or All", while This month was already selected.</p>
+                <ul class="steps">
+                  <li><strong>Found</strong> by the AI test side, exploring app v0.1.4</li>
+                  <li><strong>Reported</strong> as ERR-01 in the shared folder, with steps, the expected behaviour from the spec, and this screenshot</li>
+                  <li><strong>Fixed</strong> by the dev side in v0.1.5</li>
+                  <li><strong>Confirmed</strong> by automation on the new release, and covered by a test case</li>
+                </ul>
+              </div>
+            </div>
             <p class="stack-line">
               <strong>Working knowledge (AI-assisted):</strong> Kotlin, Jetpack Compose, Room (app) · Appium (UiAutomator2), Java, TestNG (tests) · GitHub Actions
             </p>
@@ -110,6 +259,13 @@
             <ul>
               <li>Built a reusable Selenium/Java framework with TestNG, parallel execution, Apache POI data-driven testing, Extent Reports and Log4j2 logging</li>
               <li>Integrated Jenkins and GitHub for CI and analysed failed tests, on matrimonial and e-commerce practice applications</li>
+            </ul>
+            <h4>Code I wrote (public on GitHub)</h4>
+            <ul>
+              <li><a href="https://github.com/kumar-w0rkspace/WebUITestFramework" target="_blank" rel="noopener">WebUITestFramework</a>: modular Selenium framework with TestNG, Apache POI, Log4j2 and Extent Reports</li>
+              <li><a href="https://github.com/kumar-w0rkspace/ECommerce_Testing_Assignment" target="_blank" rel="noopener">ECommerce_Testing_Assignment</a>: e-commerce flows (categories, products, cart, validations) with logging and failure screenshots</li>
+              <li><a href="https://github.com/kumar-w0rkspace/Janitri_Assignment" target="_blank" rel="noopener">Janitri_Assignment</a>: UI tests with POM, Maven and cross-browser suites</li>
+              <li><a href="https://github.com/kumar-w0rkspace/Selenium_Basics" target="_blank" rel="noopener">Selenium_Basics</a> and <a href="https://github.com/kumar-w0rkspace/Java_Tests" target="_blank" rel="noopener">Java_Tests</a>: day-by-day learning logs</li>
             </ul>
           </div>
         </div>
