@@ -1,0 +1,246 @@
+/* ============================================================
+   Arun Kumar M.S. — Portfolio Stylesheet
+   Theme: test-report inspired (status chips, monospace accents)
+   ============================================================ */
+
+:root {
+  --bg: #f4f4f4;
+  --bg-soft: #dad6d6;
+  --card: #ffffff;
+  --card-border: #ccc;
+  --text: #333333;
+  --text-dim: #665d5d;
+  --accent: #000000;
+  --accent-soft: #e6e6e6;
+  --accent-line: rgba(0, 0, 0, 0.35);
+  --mono: 'Courier New', ui-monospace, monospace;
+  --sans: Arial, sans-serif;
+  --max-width: 860px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* ---------- Header ---------- */
+header {
+  background-color: var(--bg-soft);
+  border-bottom: 1px solid var(--card-border);
+  padding: 28px 16px 16px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  letter-spacing: 0.5px;
+}
+
+header h2 { margin: 0; font-size: 1.4rem; }
+
+.role-line {
+  text-align: center;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  margin: 4px 0 0;
+}
+
+.location-line {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+}
+
+/* ---------- Nav ---------- */
+nav.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  background-color: var(--bg-soft);
+  border-bottom: 1px solid var(--card-border);
+  padding: 10px 8px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav.site-nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+nav.site-nav a:hover,
+nav.site-nav a:focus-visible {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  outline: none;
+}
+
+nav.site-nav a.active {
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+section { margin-bottom: 36px; }
+
+h2 {
+  font-size: 1.3rem;
+  border-bottom: 2px solid var(--card-border);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+h2 u { text-decoration: none; }
+
+h6.divider {
+  border: none;
+  border-bottom: 1px solid var(--card-border);
+  margin: 28px 0;
+}
+
+a { color: var(--accent); }
+a:hover { color: #6fe8ac; }
+
+.section-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.section-link::before { content: "→ "; }
+
+.page-subtitle {
+  text-align: center;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+/* ---------- Status chip (signature element) ---------- */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 3px;
+  padding: 3px 8px;
+  margin-bottom: 10px;
+}
+.status-chip::before {
+  content: "●";
+  font-size: 0.6rem;
+}
+.status-chip--running {
+  color: #7a5b00;
+  background-color: #f2e6c9;
+  border-color: rgba(122, 91, 0, 0.35);
+}
+
+/* ---------- Cards ---------- */
+.card,
+.portfolio-item,
+.project,
+.item {
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.project-content h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 4px;
+  font-size: 1.15rem;
+}
+
+.project-content p i { color: var(--text-dim); }
+
+ul { padding-left: 20px; }
+li { margin-bottom: 4px; }
+
+/* ---------- Project details ---------- */
+.project-content h4 {
+  margin: 18px 0 6px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.stack-line {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  border-top: 1px dashed var(--card-border);
+  padding-top: 10px;
+  margin-top: 16px;
+}
+
+/* TRIAL ONLY: marks numbers still to be confirmed. Remove every .tbd before publishing. */
+.tbd {
+  background-color: #fff3b0;
+  color: #7a5b00;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 20px 10px;
+  background-color: #000000b9;
+  border-top: none;
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+footer a { color: #ffffff; text-decoration: underline; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .container { padding: 20px 14px 48px; }
+  nav.site-nav { gap: 2px; padding: 8px 4px; }
+  nav.site-nav a { padding: 6px 8px; font-size: 0.72rem; }
+  header { padding: 22px 12px 14px; }
+}

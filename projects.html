@@ -3,143 +3,125 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects Details</title>
-    <style>
-      header {
-        background-color: #dad6d6;
-        color: #000000;
-        padding: 10px 0;
-        text-align: center;
-      }
-      body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f4f4f4;
-        color: #333;
-      }
-      .container {
-        width: 80%;
-        margin: 0 auto;
-        padding: 20px;
-      }
-
-      li {
-        margin-bottom: 10px;
-      }
-      h1 {
-        border-bottom: 3px solid #000000b9;
-        padding-bottom: 10px;
-      }
-      h6 {
-        position: relative;
-        bottom: 10px;
-        border-bottom: 3px solid #665d5db2;
-        padding-bottom: 10px;
-      }
-      footer {
-        text-align: center;
-        padding: 0.5px 0; /* Reduced padding for a smaller footer */
-        background-color: #000000b9;
-        color: #ffffff;
-        position: dynamic;
-        width: 100%;
-        bottom: 0;
-        font-size: 15px; /* Reduced font size for a smaller footer */
-      }
-    </style>
+    <title>Projects — Arun Kumar M.S.</title>
+    <meta name="description" content="Test automation and AI-assisted QA projects by Arun Kumar M.S.: Selenium/TestNG frameworks for pharma MES and R&amp;D applications, and AI-governed test automation." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <h1>My Projects</h1>
+      <h1>Projects &amp; Experience</h1>
     </header>
-    <h4><p>Projects undertaken</p></h4>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="moreaboutme.html">About</a>
+      <a href="eduncerts.html">Education</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="profilesummary.html">Skills</a>
+      <a href="contactme.html">Contact</a>
+    </nav>
     <div class="container">
+      <p class="page-subtitle">Professional experience and personal projects</p>
       <section class="projects">
-        <li>
-          <div class="project">
-            <div class="project-content">
-              <h2><u>BenefitAlign</u></h2>
-              <img src="project1.jpg" alt="Project Image" />
-              <p>
-                Provides a platform service to NPN- licensed agents, allowing
-                them to access our company's network of over 1,500 licensed
-                carrier/state combinations for a fee. Agents can request custom
-                carrier/state combinations, as well as use their own logo and
-                signature. 
-                <p>My Roles include- Manual Testing flows of Individual
-                  Health Insurance (Health, Dental, Vision, Short Term Medical,
-                  Final Expense, Term Life with Critical Illness, Critical
-                  Illness, Out of Pocket Protection etc for <strong>Two Variants</strong> of
-                  portals).</p>
-              </p>
 
-              <h4>Responsibilities:-</h4>
-              <ul>
-                <li>GUI Testing</li>
-                <li>Sanity Testing</li>
-                <li>Performance Testing</li>
-                <li>Agent specific data test</li>
-                <li>Mass data upload/ cancellation</li>
-                <li>Structure of Procedure preparation for necessary Agents</li>
-              </ul>
+        <div class="project">
+          <div class="project-content">
+            <span class="status-chip status-chip--running">Current</span>
+            <h2>ChemiaSoft — Automation Engineer, Grade 1</h2>
+            <p><i>October 2025 – Present | Pharma: Manufacturing Execution System (MES), Analytical R&amp;D (ARD), Formulation R&amp;D (FRD)</i></p>
+            <p>
+              Primary owner of the automation architecture for the Analytical R&amp;D application. I build
+              Selenium/TestNG frameworks by hand, and I run AI-assisted automation under written rules
+              that I design, review and enforce.
+            </p>
 
-              <a
-                href="https://www.benefitalign.com/"
-                target="_blank"
-                title="View Project Page"
-                >Project Home Page</a
-              >
-            </div>
-            <br />
+            <h4>Framework engineering (hands-on)</h4>
+            <ul>
+              <li>Built the ARD Selenium/TestNG framework with a 4-layer design (locators → actions → scripts → data access), mirrored class structure and <span class="tbd">[TBD]</span> reusable components</li>
+              <li>Automated pharma MES flows across packaging, warehouse and plant maintenance: master and batch records, work orders, dispensing, equipment cleaning, role-based approvals with e-signature steps</li>
+              <li>Built centralized synchronization and dynamic waits, cutting flaky-test failures by <span class="tbd">[TBD]</span></li>
+              <li>Designed an audit-grade reporting layer (Extent Reports, Log4j2, a screenshot per step, Excel results) for full test-execution traceability in compliance reviews</li>
+              <li>Database validation and test-data reset over SQL, and validation of generated PDF labels</li>
+              <li>Nightly regression on Jenkins against a dedicated automation server, with a findings register and daily HTML reports</li>
+            </ul>
+
+            <h4>AI-assisted automation (AI writes the code, I govern it)</h4>
+            <ul>
+              <li>Engineered a rules-and-memory governance layer for AI code generation: path-scoped coding rules, cross-session memory and a definition of done that enforce the framework architecture and stop duplicate implementations</li>
+              <li>Built repeatable AI workflows for test-case coding, failure diagnosis, nightly triage, independent code review and rules audits</li>
+              <li>Directed an AI-generated Playwright + TypeScript suite for Formulation R&amp;D: testcases converted from the functional and qualification documents, reviewed by me, and rolled out to Jenkins one case at a time</li>
+              <li>Used Playwright MCP for live exploration of the application, so locators and flows are confirmed on the running app, not guessed</li>
+              <li>Directed AI-built performance-test data generation through the application's API, with read-only database verification and CSV reports</li>
+            </ul>
+
+            <h4>Impact</h4>
+            <ul>
+              <li>Automated <span class="tbd">[TBD]</span> business-critical scenarios across MES and ARD, replacing about <span class="tbd">[TBD]</span> of manual regression effort</li>
+              <li>Cut new-module automation setup time from <span class="tbd">[TBD]</span> to <span class="tbd">[TBD]</span></li>
+              <li>Reduced release-cycle regression time by <span class="tbd">[TBD]</span></li>
+              <li>Framework decisions shared across <span class="tbd">[TBD]</span> teams/applications</li>
+            </ul>
+
+            <p class="stack-line">
+              <strong>Hands-on:</strong> Java, Selenium WebDriver, TestNG, Maven, Apache POI, Extent Reports, Log4j2,
+              Jenkins, Git, GitLab, SQL, Postman<br />
+              <strong>AI-directed:</strong> Playwright, TypeScript, Node.js, Claude Code, Playwright MCP
+            </p>
           </div>
-        </li>
-        <h6></h6>
-        <li>
-          <div class="project">
-            <div class="project-content">
-              <h2><u>Placement Tracking System</u></h2>
-              <img src="project2.jpg" alt="Project Image" />
-              <p>
-                A web portal developed for AY Tech that enables users and admins
-                to search, apply for, and track job openings. The software
-                facilitates user registration, adding candidates to a pool that
-                admins can easily sort and manage to streamline the hiring
-                process.
-              </p>
+        </div>
 
-              <ul>
-                Technologies &rarr; HTML, CSS, JavaScript, MySQL, PHP
-                <br />
-                Tools &rarr; Eclipse, VSCode, SoapUI, JMeter
-              </ul>
-
-              <h4>Responsibilities:-</h4>
-              <ul>
-                <li>Involved in Requirement Analysis</li>
-                <li>Was part of website design using FIGMA</li>
-                <li>Created Test Plan, Test Case and RTM</li>
-                <li>Executed Test Cases and reported to stake holders</li>
-                <li>Used Jira for project management</li>
-              </ul>
-
-              <a href="https://link-to-project2.com" target="_blank"
-                >View Project</a
-              >
-            </div>
-            <br />
+        <div class="project">
+          <div class="project-content">
+            <span class="status-chip status-chip--running">Ongoing</span>
+            <h2>Personal project — AI-built app with an independent AI test team</h2>
+            <p><i>Android app and mobile test automation | Code written entirely by AI, under my direction</i></p>
+            <p>
+              A testbed for running AI as a governed development and QA team. I set the specification,
+              rules and release process, and review every finding. AI writes all the code.
+            </p>
+            <ul>
+              <li>Two separate projects, a dev side and a test side, that talk only through versioned releases and a defect channel. The channel holds bug reports, test-case deviations and UX findings, each with screenshot evidence</li>
+              <li>Defects raised by the test side were fixed and confirmed in later app releases</li>
+              <li>Mobile UI automation on an Android emulator with the same layered framework pattern as my work projects: locators taken from the app's own test tags, readiness-based waits and self-diagnosing failures</li>
+              <li>A "blind" AI exploratory tester that uses the app like a brand-new user, kept isolated from project knowledge by hook-enforced guards. Its findings come back as questions for the main test session to verify</li>
+              <li>App-side CI on GitHub Actions: unit tests, security lint and a permission guard on every build</li>
+            </ul>
+            <p class="stack-line">
+              <strong>AI-directed:</strong> Kotlin, Jetpack Compose (app) · Appium, Java, TestNG, Extent Reports (tests) · GitHub Actions
+            </p>
           </div>
-        </li>
+        </div>
 
-        <!-- Add more projects as needed -->
+        <div class="project">
+          <div class="project-content">
+            <span class="status-chip">Completed</span>
+            <h2>Speridian Technologies — Test Associate</h2>
+            <p><i>June 2022 – August 2024 | Domain: US Healthcare | Health insurance portal, employee portal</i></p>
+            <ul>
+              <li>Executed functional, regression, integration and end-to-end testing across two enterprise healthcare platforms, supporting <span class="tbd">[TBD]</span> production releases</li>
+              <li>Designed test scenarios from business requirements, catching <span class="tbd">[TBD]</span> critical defects before release (tracked in Redmine)</li>
+              <li>Worked in an Agile Scrum cadence (sprint planning, stand-ups, backlog refinement) for on-time sprint delivery</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-content">
+            <span class="status-chip">Completed</span>
+            <h2>BenefitAlign Technologies — Validation Associate</h2>
+            <p><i>October 2019 – May 2022 | Domain: US Healthcare | Insurance portal</i></p>
+            <ul>
+              <li>Validated healthcare insurance workflows end-to-end, translating business requirements into test coverage with <span class="tbd">[TBD]</span> requirement traceability</li>
+              <li>Recognized for consistent quality and timely delivery across release cycles</li>
+            </ul>
+          </div>
+        </div>
+
       </section>
     </div>
 
-    <a href="index.html"
-      ><h5><strong>Go to Home Page</strong></h5></a
-    >
     <footer>
-      <p><strong>&copy; Kumar - 2025</strong></p>
+      <p><strong>&copy; Arun Kumar M.S. — 2026</strong></p>
     </footer>
   </body>
 </html>
