@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projects — Arun Kumar M.S.</title>
-    <meta name="description" content="Test automation and AI-assisted QA projects by Arun Kumar M.S.: Selenium/TestNG frameworks for pharma MES and R&amp;D applications, and AI-governed test automation." />
+    <meta name="description" content="Test automation and AI-assisted QA projects by Arun Kumar M.S.: Selenium and Playwright suites for pharma R&amp;D and MES, and an AI-built Android app with Appium automation." />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -29,68 +29,75 @@
           <div class="project-content">
             <span class="status-chip status-chip--running">Current</span>
             <h2>ChemiaSoft — Automation Engineer, Grade 1</h2>
-            <p><i>October 2025 – Present | Pharma: Manufacturing Execution System (MES), Analytical R&amp;D (ARD), Formulation R&amp;D (FRD)</i></p>
+            <p><i>October 2025 – Present | Pharmaceutical R&amp;D and manufacturing software</i></p>
             <p>
-              Primary owner of the automation architecture for the Analytical R&amp;D application. I build
-              Selenium/TestNG frameworks by hand, and I run AI-assisted automation under written rules
-              that I design, review and enforce.
+              I own end-to-end automation for two pharmaceutical R&amp;D applications: Analytical R&amp;D
+              in Java Selenium and Formulation R&amp;D in TypeScript Playwright. Both have nightly Jenkins
+              runs, a shared daily report and step-level traceability to the validation documents.
             </p>
 
-            <h4>Framework engineering (hands-on)</h4>
+            <h4 id="ard">Analytical R&amp;D (ARD): Java Selenium</h4>
             <ul>
-              <li>Built the ARD Selenium/TestNG framework with a 4-layer design (locators → actions → scripts → data access), mirrored class structure and <span class="tbd">[TBD]</span> reusable components</li>
-              <li>Automated pharma MES flows across packaging, warehouse and plant maintenance: master and batch records, work orders, dispensing, equipment cleaning, role-based approvals with e-signature steps</li>
-              <li>Built centralized synchronization and dynamic waits, cutting flaky-test failures by <span class="tbd">[TBD]</span></li>
-              <li>Designed an audit-grade reporting layer (Extent Reports, Log4j2, a screenshot per step, Excel results) for full test-execution traceability in compliance reviews</li>
-              <li>Database validation and test-data reset over SQL, and validation of generated PDF labels</li>
-              <li>Nightly regression on Jenkins against a dedicated automation server, with a findings register and daily HTML reports</li>
+              <li>Extended the team's Java Selenium framework for ARD: UI-map and action classes that mirror each other across 7 modules, and script classes that hold no locators</li>
+              <li>Automated 27 end-to-end test cases (~1,100 numbered steps), each traced step by step to the Excel test plan. I hand-wrote the first 15, then scaled the rest with Claude Code under rules I approved</li>
+              <li>The suite runs nightly in about 2 hours, against an estimated 3+ working days by hand</li>
+              <li>Eliminated persistent timing failures with a wait strategy that holds execution until preloaders clear and the app's own XHR/fetch traffic goes quiet. Only 2 fixed sleeps remain in ~30k lines of code</li>
+              <li>Built, with Claude Code, a failure diagnosis that records where a test stopped, the element's state and the likely cause. Each failure is then sorted into app, setting, data, script or environment causes</li>
+              <li>Traced a nightly drop from ~95% passing to ~80% failing to an unannounced database change</li>
             </ul>
 
-            <h4>AI-assisted automation (AI writes the code, I govern it)</h4>
+            <h4 id="frd">Formulation R&amp;D (FRD): TypeScript Playwright, AI-assisted, in progress</h4>
             <ul>
-              <li>Engineered a rules-and-memory governance layer for AI code generation: path-scoped coding rules, cross-session memory and a definition of done that enforce the framework architecture and stop duplicate implementations</li>
-              <li>Built repeatable AI workflows for test-case coding, failure diagnosis, nightly triage, independent code review and rules audits</li>
-              <li>Directed an AI-generated Playwright + TypeScript suite for Formulation R&amp;D: testcases converted from the functional and qualification documents, reviewed by me, and rolled out to Jenkins one case at a time</li>
-              <li>Used Playwright MCP for live exploration of the application, so locators and flows are confirmed on the running app, not guessed</li>
-              <li>Directed AI-built performance-test data generation through the application's API, with read-only database verification and CSV reports</li>
+              <li>Directed a rebuild of the ARD design as a new TypeScript Playwright framework, carrying over its wait strategy and AI rules. Locator and action classes are composed through fixtures; specs hold no locators or logic</li>
+              <li>Converted the functional test and OQ validation documents into 42 JSON test cases (2,180 steps). 19 cases (1,108 steps) are automated so far, and a step-checking tool confirms each automated step matches its document step one to one</li>
+              <li>The suite runs nightly in about 1 hour</li>
+              <li>Logged 30 application errors and 101 differences between the documents and the app, with evidence. Known failures are linked to their defect IDs, so the daily report separates known defects from new ones</li>
+            </ul>
+
+            <h4>Environment, CI/CD and data</h4>
+            <ul>
+              <li>Sole owner of the automation server (WAR deployments, post-release database changes) and the PostgreSQL test state, with a documented baseline-and-restore procedure</li>
+              <li>Maintain two nightly Jenkins pipeline-as-code jobs, each with a pre-run application health check, JUnit publishing, report archiving and 7-day clean-up</li>
+              <li>Built, with Claude Code, daily reports for both suites in one shared format: per-test-case pages with step screenshots, known-defect tracking and run-to-run trends</li>
+              <li>Directed AI-built performance-test data generation through the application's API: bulk records created in resumable runs, checked with read-only database queries and reported as CSV</li>
+            </ul>
+
+            <h4>AI-assisted engineering (Claude Code)</h4>
+            <ul>
+              <li>Set up Claude Code in both projects: a rulebook, path-scoped rules, skills (9 in ARD, 6 in FRD) and typed cross-session memory that keep generated code within the framework's rules. Introduced it to the QA team</li>
+              <li>Added approval gates for framework code, rulebook edits, app settings, shared-drive writes and new database calls. Each test case is walked live through Playwright MCP before any code is written</li>
             </ul>
             <a class="section-link" href="ai-qa.html">How I work with AI</a>
 
-            <h4>Impact</h4>
+            <h4 id="mes">MES (manufacturing execution system): Java Selenium, by hand, no AI</h4>
             <ul>
-              <li>Automated <span class="tbd">[TBD]</span> business-critical scenarios across MES and ARD, replacing about <span class="tbd">[TBD]</span> of manual regression effort</li>
-              <li>Cut new-module automation setup time from <span class="tbd">[TBD]</span> to <span class="tbd">[TBD]</span></li>
-              <li>Reduced release-cycle regression time by <span class="tbd">[TBD]</span></li>
-              <li>Framework decisions shared across <span class="tbd">[TBD]</span> teams/applications</li>
-              <li>Recognized for framework enhancement contributions; partnered with QA, Dev and BA teams on defect triage and release readiness</li>
+              <li>Hand-wrote about two-thirds of a 56-test Selenium/TestNG suite (~1,260 steps) for the packaging, warehouse and plant-maintenance flows, extending the team's existing framework</li>
+              <li>Automated multi-role workflows with e-signature steps, IDs passed between tests from toast messages, MySQL resets for re-runs, Excel result sheets and PDF label checks</li>
+              <li>Built multi-user login load tests in JMeter, with AI guidance</li>
             </ul>
 
             <p class="stack-line">
-              <strong>Hands-on:</strong> Java, Selenium WebDriver, TestNG, Maven, Apache POI, Extent Reports, Log4j2,
-              Jenkins, Git, GitLab, SQL, Postman<br />
-              <strong>AI-directed:</strong> Playwright, TypeScript, Node.js, Claude Code, Playwright MCP
+              <strong>Hands-on:</strong> Java, Selenium WebDriver, TestNG, Maven, PostgreSQL, MySQL, Jenkins, Git, GitLab,
+              Extent Reports, Log4j2, Apache POI, JMeter (basic)<br />
+              <strong>Working knowledge (AI-assisted):</strong> TypeScript, Playwright, Playwright MCP, Claude Code
             </p>
           </div>
         </div>
 
-        <div class="project">
+        <div class="project" id="dumbbell-diary">
           <div class="project-content">
-            <span class="status-chip status-chip--running">Ongoing</span>
-            <h2>Personal project — AI-built app with an independent AI test team</h2>
-            <p><i>Android app and mobile test automation | Code written entirely by AI, under my direction</i></p>
-            <p>
-              A testbed for running AI as a governed development and QA team. I set the specification,
-              rules and release process, and review every finding. AI writes all the code.
-            </p>
+            <span class="status-chip status-chip--running">In development</span>
+            <h2>Dumbbell Diary — Android app and Appium test automation</h2>
+            <p><i>Personal project | Play Store 2027 | Code written by AI under my direction</i></p>
             <ul>
-              <li>Two separate projects, a dev side and a test side, that talk only through versioned releases and a defect channel. The channel holds bug reports, test-case deviations and UX findings, each with screenshot evidence</li>
-              <li>Defects raised by the test side were fixed and confirmed in later app releases</li>
-              <li>Mobile UI automation on an Android emulator with the same layered framework pattern as my work projects: locators taken from the app's own test tags, readiness-based waits and self-diagnosing failures</li>
-              <li>A "blind" AI exploratory tester that uses the app like a brand-new user, kept isolated from project knowledge by hook-enforced guards. Its findings come back as questions for the main test session to verify</li>
-              <li>App-side CI on GitHub Actions: unit tests, security lint and a permission guard on every build</li>
+              <li>Designed and specified an offline Android fitness diary, built with Claude Code: 17 releases in 5 weeks, 794 unit, UI and screenshot tests, and GitHub Actions CI with a permission guard and signed-release checks</li>
+              <li>Reviewed its AI-drafted 414-case test document, and test each release on my own phone</li>
+              <li>Directed an Appium framework on my work framework's layered design, with Compose test tags as locators, no fixed sleeps and self-diagnosing failures. 11 of 51 app test cases are automated, all passing</li>
+              <li>Designed a multi-agent Claude Code setup: the dev and test projects exchange findings through one shared folder (3 app errors, 21 UX findings, 8 test-case requests), and each fix is checked on the next release</li>
+              <li>The test side runs five hook-guarded roles, including a "blind" session that explores the app like a first-time user</li>
             </ul>
             <p class="stack-line">
-              <strong>AI-directed:</strong> Kotlin, Jetpack Compose (app) · Appium, Java, TestNG, Extent Reports (tests) · GitHub Actions
+              <strong>Working knowledge (AI-assisted):</strong> Kotlin, Jetpack Compose, Room (app) · Appium (UiAutomator2), Java, TestNG (tests) · GitHub Actions
             </p>
           </div>
         </div>
@@ -98,12 +105,11 @@
         <div class="project">
           <div class="project-content">
             <span class="status-chip">Completed</span>
-            <h2>Speridian Technologies — Test Associate</h2>
-            <p><i>June 2022 – August 2024 | Domain: US Healthcare | Health insurance portal, employee portal</i></p>
+            <h2>AY-Tech — Test Automation Trainee</h2>
+            <p><i>October 2024 – September 2025</i></p>
             <ul>
-              <li>Executed functional, regression, integration and end-to-end testing across two enterprise healthcare platforms, supporting <span class="tbd">[TBD]</span> production releases</li>
-              <li>Designed test scenarios from business requirements, catching <span class="tbd">[TBD]</span> critical defects before release (tracked in Redmine)</li>
-              <li>Worked in an Agile Scrum cadence (sprint planning, stand-ups, backlog refinement) for on-time sprint delivery</li>
+              <li>Built a reusable Selenium/Java framework with TestNG, parallel execution, Apache POI data-driven testing, Extent Reports and Log4j2 logging</li>
+              <li>Integrated Jenkins and GitHub for CI and analysed failed tests, on matrimonial and e-commerce practice applications</li>
             </ul>
           </div>
         </div>
@@ -111,11 +117,12 @@
         <div class="project">
           <div class="project-content">
             <span class="status-chip">Completed</span>
-            <h2>BenefitAlign Technologies — Validation Associate</h2>
-            <p><i>October 2019 – May 2022 | Domain: US Healthcare | Insurance portal</i></p>
+            <h2>Speridian Technologies (incl. BenefitAlign) — Validation Associate, then Test Associate</h2>
+            <p><i>October 2019 – August 2024 | US Healthcare | TrueCoverage Insurance Portal, Insura Health Insurance Portal, O360 Employee Portal</i></p>
             <ul>
-              <li>Validated healthcare insurance workflows end-to-end, translating business requirements into test coverage with <span class="tbd">[TBD]</span> requirement traceability</li>
-              <li>Recognized for consistent quality and timely delivery across release cycles</li>
+              <li>Owned daily testing across 7 modules of the TrueCoverage portal, logging about 500 defects, the large majority high-severity</li>
+              <li>Validated behaviour against knowledge-transfer sessions and reported deviations to developers through Redmine</li>
+              <li>Ran functional, sanity, regression and end-to-end testing on the Insura and O360 portals in Agile Scrum teams, delegating work to teammates; also handled bulk data entry and Excel validation</li>
             </ul>
           </div>
         </div>
