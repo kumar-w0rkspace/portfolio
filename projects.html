@@ -103,6 +103,12 @@
               an entry created in ARD can be used and tracked in FRD, modified there, and picked up in CRD.
               That makes the hand-offs between modules as important to test as each module on its own.
             </p>
+            <ul>
+              <li>Set up Claude Code as an orchestrator with role agents: a "Main" session plans each task and hands it to one of six agents (coder, live-app explorer, failure triage, test-case converter, reporter, rule auditor), with my approval at each step</li>
+              <li>Each agent runs on a model and effort level matched to its job: the strongest model writes code and audits the rules, lighter ones explore, triage and report</li>
+              <li>Hard rules are enforced by hooks and permissions, not by trust: the AI never sees a password, runs tests only through one wrapper, can't force-push, and asks before any change to its own rulebook</li>
+              <li>All 81 test cases are converted from the validation documents to JSON by a tool, never typed by hand, and each spec is checked step by step against its JSON. 3 automated and on the nightly run in the first week</li>
+            </ul>
           </div>
         </div>
 
