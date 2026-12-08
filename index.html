@@ -54,7 +54,7 @@
           <li><a href="projects.html#ard"><span class="t">Proven by hand first</span><span class="d">15 test cases written by hand before any AI</span></a></li>
           <li><a href="projects.html#problems-solved"><span class="t">Root cause over workaround</span><span class="d">Fixes traced to the real cause, like the night the pass rate collapsed</span></a></li>
           <li><a href="projects.html#traceability"><span class="t">Traceable by default</span><span class="d">Every automated step mapped to its validation document</span></a></li>
-          <li><a href="ai-qa.html"><span class="t">Rules-driven, cost-aware AI</span><span class="d">Self-taught. Approval gates, context archiving, model routing.</span></a></li>
+          <li><a href="ai-qa.html"><span class="t">Rules-driven, cost-aware AI</span><span class="d">Self-taught. Orchestrated agents, approval gates, model routing.</span></a></li>
         </ul>
       </section>
 
@@ -91,8 +91,13 @@
           and memory, generation, review, nightly runs, triage and learning, with an honest split of
           who writes what.
         </p>
-        <a class="section-link" href="ai-qa.html">See the approach</a>
-      </section>
+        <p>
+          On <a href="projects.html#crd">Chemistry R&amp;D</a>, my newest module, that loop now runs as an orchestrated team: a main
+          session hands each task to one of six role agents (coder, explorer, triage, test-case
+          converter, reporter, rule auditor), each on a model matched to its job. Hooks enforce the
+          hard rules, and the AI never sees a password.
+        </p>
+        <a class="section-link" href="ai-qa.html">See the approach</a>      </section>
       <h6 class="divider"></h6>
 
       <section id="education">
@@ -106,7 +111,7 @@
         <h2>Projects Summary</h2>
         <div class="portfolio-item">
           <h3>ChemiaSoft — Automation Engineer</h3>
-          <p>27 Analytical R&amp;D test cases (~1,100 steps) in Java Selenium, running nightly in about 2 hours; 40 of 42 Formulation R&amp;D test cases in an AI-assisted Playwright suite, built in 5½ weeks; 11 hand-written MES test cases on a co-developed suite; Chemistry R&amp;D (CRD) now in progress</p>
+          <p>27 Analytical R&amp;D test cases (~1,100 steps) in Java Selenium, running nightly in about 2 hours; 40 of 42 Formulation R&amp;D test cases in an AI-assisted Playwright suite, built in 5½ weeks; 11 hand-written MES test cases on a co-developed suite; Chemistry R&amp;D (CRD) now in progress, run by an orchestrator and six role agents</p>
         </div>
         <div class="portfolio-item">
           <h3>Dumbbell Diary — Android app and Appium test automation</h3>
@@ -128,7 +133,7 @@
         <h2>Technical Knowledge</h2>
         <ul>
           <li>Java, Selenium WebDriver, TestNG, Maven, Page Object Model</li>
-          <li>AI-assisted engineering: Claude Code, path-scoped rules, persistent memory, approval gates</li>
+          <li>AI-assisted engineering: Claude Code, orchestrated role agents, path-scoped rules, persistent memory, approval gates</li>
           <li>Framework engineering: network-aware waits, automated failure diagnosis, step-level traceability</li>
           <li>Jenkins (pipeline-as-code), GitHub Actions, Git, GitLab, GitHub</li>
           <li>PostgreSQL, MySQL, SQL: test-state setup, guarded preconditions, baseline and restore</li>
