@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nightly Test Automation — Arun Kumar M.S.</title>
+    <meta name="description" content="How three pharmaceutical R&amp;D test suites run every night: six Jenkins pipeline jobs on two servers, packaged runs, an approval gate and a one-page morning overview." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Page-only styles. Every class starts with "pl-" so nothing clashes with style.css. */
+      .pl-wide { max-width: 1040px; }
+      :root { --pl-ard: #6b3fa0; --pl-frd: #0f7b6c; --pl-crd: #b85c00; --pl-gap: 28px; }
+
+      .pl-kicker {
+        margin: 0 0 2px;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+      .pl-sub { margin: 0 0 8px; color: var(--text-dim); }
+      .pl-legend { margin: 10px 0 0; font-size: 0.82rem; color: var(--text-dim); }
+
+      .pl-card {
+        padding: 10px 12px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 6px;
+      }
+      .pl-card h3 { margin: 0 0 2px; font-size: 0.95rem; }
+      .pl-card p { margin: 0; font-size: 0.82rem; color: var(--text-dim); }
+      .pl-card p + p { margin-top: 6px; }
+      .pl-card .pl-kicker { font-size: 0.7rem; }
+
+      .pl-tag {
+        display: inline-block;
+        margin-right: 4px;
+        padding: 0 5px;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        font-weight: bold;
+        color: #fff;
+        border-radius: 3px;
+        vertical-align: 1px;
+      }
+      .pl-ard { background: var(--pl-ard); }
+      .pl-frd { background: var(--pl-frd); }
+      .pl-crd { background: var(--pl-crd); }
+
+      /* The flow: four stages */
+      .pl-flow { display: grid; grid-template-columns: 1fr 0.85fr 2.1fr 1fr; column-gap: var(--pl-gap); }
+      .pl-stage { position: relative; display: flex; flex-direction: column; }
+      .pl-stage > .pl-kicker { min-height: 2.2em; }
+      .pl-stage-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+      .pl-stage:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        top: calc(50% + 1.1em);
+        right: calc(var(--pl-gap) / -2);
+        transform: translate(50%, -50%);
+        font-family: var(--mono);
+        color: var(--text-dim);
+      }
+      .pl-module { border-left: 4px solid var(--accent); }
+      .pl-module.pl-m-ard { border-left-color: var(--pl-ard); }
+      .pl-module.pl-m-frd { border-left-color: var(--pl-frd); }
+      .pl-module.pl-m-crd { border-left-color: var(--pl-crd); }
+      .pl-server { border: 1px dashed var(--accent); }
+
+      .pl-jenkins { padding: 12px; background: var(--card); border: 2px solid var(--accent); border-radius: 8px; }
+      .pl-jenkins-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 10px;
+        margin-bottom: 10px;
+      }
+      .pl-jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .pl-jobs-head { font-size: 0.78rem; font-weight: bold; }
+      .pl-jobs-head span { display: block; font-weight: normal; color: var(--text-dim); }
+      .pl-job {
+        padding: 6px 8px;
+        font-size: 0.82rem;
+        background: #fafafa;
+        border: 1px solid var(--card-border);
+        border-radius: 5px;
+      }
+
+      /* Rows of steps */
+      .pl-steps { display: grid; column-gap: var(--pl-gap); }
+      .pl-steps-4 { grid-template-columns: repeat(4, 1fr); }
+      .pl-steps-3 { grid-template-columns: repeat(3, 1fr); }
+      .pl-steps > .pl-card { position: relative; }
+      .pl-steps > .pl-card:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        top: 50%;
+        right: calc(var(--pl-gap) / -2);
+        transform: translate(50%, -50%);
+        font-family: var(--mono);
+        color: var(--text-dim);
+      }
+      .pl-gate { border: 2px solid var(--accent); }
+      .pl-gate .pl-kicker { font-weight: bold; color: var(--accent); }
+
+      /* Night timeline */
+      .pl-night { padding: 14px 22px 10px 14px; background: var(--card); border: 1px solid var(--card-border); border-radius: 6px; }
+      .pl-track { display: grid; grid-template-columns: 150px 1fr; align-items: center; margin: 4px 0; }
+      .pl-track-label { font-size: 0.8rem; color: var(--text-dim); }
+      .pl-bars { position: relative; height: 30px; border-left: 1px solid var(--card-border); }
+      .pl-bar {
+        position: absolute;
+        top: 3px;
+        height: 24px;
+        min-width: 36px;
+        padding: 3px 5px;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        line-height: 18px;
+        color: #fff;
+        white-space: nowrap;
+        border: 1px solid #fff;
+        border-radius: 4px;
+      }
+      .pl-hours {
+        position: relative;
+        height: 18px;
+        margin-left: 150px;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--text-dim);
+      }
+      .pl-hours span { position: absolute; transform: translateX(-50%); }
+      .pl-night-list { display: none; list-style: none; margin: 0; padding: 0; }
+      .pl-night-list li {
+        display: grid;
+        grid-template-columns: 52px 46px 1fr;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 6px 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid var(--accent-soft);
+      }
+      .pl-night-list li:last-child { border-bottom: none; }
+      .pl-night-list time { font-family: var(--mono); }
+      .pl-night-list .pl-tag { justify-self: start; }
+      .pl-where { color: var(--text-dim); }
+
+      @media (max-width: 900px) {
+        .pl-flow { grid-template-columns: 1fr; row-gap: var(--pl-gap); }
+        .pl-stage > .pl-kicker { min-height: 0; }
+        .pl-stage:not(:last-child)::after {
+          content: "↓";
+          top: auto;
+          right: auto;
+          bottom: calc(var(--pl-gap) / -2);
+          left: 50%;
+          transform: translate(-50%, 50%);
+        }
+        .pl-stage-body.pl-modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .pl-stage-body.pl-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      }
+
+      @media (max-width: 600px) {
+        .pl-stage-body.pl-modules,
+        .pl-stage-body.pl-apps,
+        .pl-steps-4,
+        .pl-steps-3,
+        .pl-jobs { grid-template-columns: 1fr; }
+        .pl-steps { row-gap: var(--pl-gap); }
+        .pl-steps > .pl-card:not(:last-child)::after {
+          content: "↓";
+          top: auto;
+          right: auto;
+          bottom: calc(var(--pl-gap) / -2);
+          left: 50%;
+          transform: translate(-50%, 50%);
+        }
+        .pl-jobs .pl-dev { order: 2; }
+        .pl-jobs .pl-jobs-head.pl-dev { order: 1; margin-top: 6px; }
+        .pl-track, .pl-hours { display: none; }
+        .pl-night-list { display: block; }
+        .pl-night { padding: 10px 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Nightly Test Automation</h1>
+    </header>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="moreaboutme.html">About</a>
+      <a href="eduncerts.html">Education</a>
+      <a href="projects.html" class="active" aria-current="page">Projects</a>
+      <a href="ai-qa.html">AI QA</a>
+      <a href="profilesummary.html">Skills</a>
+      <a href="contactme.html">Contact</a>
+    </nav>
+
+    <div class="container pl-wide">
+      <p class="pl-kicker">ChemiaSoft · pharmaceutical R&amp;D modules</p>
+      <p class="pl-sub">Three modules, each tested every night on two servers by six Jenkins pipeline jobs, with one overview page per server in the morning.</p>
+      <a class="section-link" href="projects.html#ci">Back to projects</a>
+
+      <h2>The flow</h2>
+      <div class="pl-flow">
+        <div class="pl-stage">
+          <p class="pl-kicker">1 · Code</p>
+          <div class="pl-stage-body pl-modules">
+            <div class="pl-card pl-module pl-m-ard"><h3>Analytical R&amp;D</h3><p>Java · Selenium · TestNG</p></div>
+            <div class="pl-card pl-module pl-m-frd"><h3>Formulation R&amp;D</h3><p>Playwright · TypeScript</p></div>
+            <div class="pl-card pl-module pl-m-crd"><h3>Chemistry R&amp;D</h3><p>Playwright · TypeScript</p></div>
+          </div>
+        </div>
+
+        <div class="pl-stage">
+          <p class="pl-kicker">2 · GitLab</p>
+          <div class="pl-stage-body">
+            <div class="pl-card">
+              <h3>main branch</h3>
+              <p>One repository per module. Every job reads its pipeline file from here.</p>
+              <p>AI working files are never pushed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl-stage">
+          <p class="pl-kicker">3 · Jenkins on the automation server</p>
+          <div class="pl-stage-body">
+            <div class="pl-jenkins">
+              <div class="pl-jenkins-head">
+                <strong>6 pipeline jobs</strong>
+                <span class="pl-kicker">2 executors · staggered through the night</span>
+              </div>
+              <div class="pl-jobs">
+                <div class="pl-jobs-head">Test the automation server<span>code from git</span></div>
+                <div class="pl-jobs-head pl-dev">Test the development server<span>code from a package</span></div>
+                <div class="pl-job"><span class="pl-tag pl-ard">ARD</span>Maven + TestNG</div>
+                <div class="pl-job pl-dev"><span class="pl-tag pl-ard">ARD</span>Packaged jar</div>
+                <div class="pl-job"><span class="pl-tag pl-frd">FRD</span>Playwright</div>
+                <div class="pl-job pl-dev"><span class="pl-tag pl-frd">FRD</span>Node + Chromium package</div>
+                <div class="pl-job"><span class="pl-tag pl-crd">CRD</span>Playwright</div>
+                <div class="pl-job pl-dev"><span class="pl-tag pl-crd">CRD</span>Node + Chromium package</div>
+              </div>
+              <p class="pl-legend">Every job: app health check first · JUnit results · daily report and overview · reports archived · 7-day clean-up</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl-stage">
+          <p class="pl-kicker">4 · Apps under test</p>
+          <div class="pl-stage-body pl-apps">
+            <div class="pl-card pl-server">
+              <h3>Automation server</h3>
+              <p>Its own copy of the app and database, tested by the git jobs.</p>
+            </div>
+            <div class="pl-card pl-server">
+              <h3>Development server</h3>
+              <p>The developers' build, tested by the package jobs, with its own test users and data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Getting a new build onto the development server</h2>
+      <div class="pl-steps pl-steps-4">
+        <div class="pl-card">
+          <p class="pl-kicker">Build</p>
+          <h3>Package the suite</h3>
+          <p>Playwright suites: code + portable Node.js + Chromium, nothing to install. ARD: a runnable jar.</p>
+        </div>
+        <div class="pl-card pl-gate">
+          <p class="pl-kicker">Approval gate</p>
+          <h3>My OK</h3>
+          <p>Every deploy and every push waits for my go-ahead.</p>
+        </div>
+        <div class="pl-card">
+          <p class="pl-kicker">Deploy</p>
+          <h3>Copy to the automation server</h3>
+          <p>Old versions kept for rollback; new test-data keys added, existing values left alone.</p>
+        </div>
+        <div class="pl-card">
+          <p class="pl-kicker">Run</p>
+          <h3>Next night</h3>
+          <p>The development-server jobs pick up the new package automatically.</p>
+        </div>
+      </div>
+
+      <h2>Reports: one page per server each morning</h2>
+      <div class="pl-steps pl-steps-3">
+        <div class="pl-card">
+          <p class="pl-kicker">Each job</p>
+          <h3>Raw results</h3>
+          <p>JUnit, Extent (ARD) or Playwright report, with a screenshot per step.</p>
+        </div>
+        <div class="pl-card">
+          <p class="pl-kicker">Each module</p>
+          <h3>Daily report</h3>
+          <p>Results merged with the test plan and the defect register: known defects shown apart from new failures.</p>
+        </div>
+        <div class="pl-card">
+          <p class="pl-kicker">Each server</p>
+          <h3>Daily Overview</h3>
+          <p>One page across all three modules, rebuilt after every job. Kept 7 days.</p>
+        </div>
+      </div>
+
+      <h2>One night on Jenkins</h2>
+      <!-- 19:00 to 07:00 = 12 h, so 1 h = 8.33% (left = (start - 19:00) / 12 h) -->
+      <div class="pl-night" role="img"
+           aria-label="Development-server jobs: ARD from about 19:45 for 70 minutes, FRD from 20:45 for 45 minutes, CRD at 00:50. Automation-server jobs: ARD at 01:00 for 50 minutes, FRD at 02:00 for about 2.5 hours, CRD at 06:05.">
+        <div class="pl-track">
+          <span class="pl-track-label">Development server</span>
+          <div class="pl-bars">
+            <div class="pl-bar pl-ard" style="left: 6.25%; width: 9.7%;" title="ARD, 19:45, about 70 min">ARD</div>
+            <div class="pl-bar pl-frd" style="left: 14.6%; width: 6.3%;" title="FRD, 20:45, about 45 min">FRD</div>
+            <div class="pl-bar pl-crd" style="left: 48.6%; width: 4%;" title="CRD, 00:50">CRD</div>
+          </div>
+        </div>
+        <div class="pl-track">
+          <span class="pl-track-label">Automation server</span>
+          <div class="pl-bars">
+            <div class="pl-bar pl-ard" style="left: 50%; width: 6.9%;" title="ARD, 01:00, about 50 min">ARD</div>
+            <div class="pl-bar pl-frd" style="left: 58.3%; width: 20.8%;" title="FRD, 02:00, about 2.5 h">FRD</div>
+            <div class="pl-bar pl-crd" style="left: 92.4%; width: 4.5%;" title="CRD, 06:05">CRD</div>
+          </div>
+        </div>
+        <div class="pl-hours" aria-hidden="true">
+          <span style="left: 0%;">19:00</span>
+          <span style="left: 16.7%;">21:00</span>
+          <span style="left: 33.3%;">23:00</span>
+          <span style="left: 50%;">01:00</span>
+          <span style="left: 66.7%;">03:00</span>
+          <span style="left: 83.3%;">05:00</span>
+          <span style="left: 100%;">07:00</span>
+        </div>
+        <ol class="pl-night-list" aria-hidden="true">
+          <li><time>19:45</time><span class="pl-tag pl-ard">ARD</span><span>~70 min <span class="pl-where">· development server</span></span></li>
+          <li><time>20:45</time><span class="pl-tag pl-frd">FRD</span><span>~45 min <span class="pl-where">· development server</span></span></li>
+          <li><time>00:50</time><span class="pl-tag pl-crd">CRD</span><span>short <span class="pl-where">· development server</span></span></li>
+          <li><time>01:00</time><span class="pl-tag pl-ard">ARD</span><span>~50 min <span class="pl-where">· automation server</span></span></li>
+          <li><time>02:00</time><span class="pl-tag pl-frd">FRD</span><span>~2.5 h <span class="pl-where">· automation server</span></span></li>
+          <li><time>06:05</time><span class="pl-tag pl-crd">CRD</span><span>short <span class="pl-where">· automation server</span></span></li>
+        </ol>
+        <p class="pl-legend">Development-server jobs run in the evening from packages; automation-server jobs run overnight from git. ARD and FRD bars show typical run times; CRD's are approximate (8 test cases so far).</p>
+      </div>
+
+      <h2>Who does what</h2>
+      <table class="split">
+        <thead>
+          <tr><th scope="col">Step</th><th scope="col">Done by</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Design: six jobs, two servers, packaged runs, report layout</td><td>Me</td></tr>
+          <tr><td>Pipeline files, package and report scripts</td><td>Claude Code, under my rules</td></tr>
+          <tr><td>Jenkins set-up, servers, test users and data</td><td>Me</td></tr>
+          <tr><td>Push to GitLab, deploy a package</td><td>Claude Code, only on my go-ahead</td></tr>
+          <tr><td>Merge to main, read the morning overview, triage</td><td>Me</td></tr>
+        </tbody>
+      </table>
+      <p class="pl-legend">
+        <span class="pl-tag pl-ard">ARD</span> Analytical R&amp;D &nbsp;
+        <span class="pl-tag pl-frd">FRD</span> Formulation R&amp;D &nbsp;
+        <span class="pl-tag pl-crd">CRD</span> Chemistry R&amp;D
+      </p>
+    </div>
+
+    <footer>
+      <p><strong>&copy; Arun Kumar M.S. — 2026</strong></p>
+      <p class="footer-links"><a href="https://www.linkedin.com/in/kumar-tvm/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/kumar-w0rkspace" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:arunkumarms.tvm@gmail.com">Email</a></p>
+    </footer>
+  </body>
+</html>

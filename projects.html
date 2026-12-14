@@ -31,13 +31,15 @@
             <h2>ChemiaSoft — Automation Engineer</h2>
             <p><i>October 2025 – Present | Pharmaceutical R&amp;D and manufacturing software</i></p>
             <p>
-              I own end-to-end automation for two pharmaceutical R&amp;D applications: Analytical R&amp;D
-              in Java Selenium and Formulation R&amp;D in TypeScript Playwright. Both have nightly Jenkins
-              runs, a shared daily report and step-level traceability to the validation documents.
+              I own end-to-end automation for three pharmaceutical R&amp;D modules: Analytical R&amp;D in Java
+              Selenium, and Formulation and Chemistry R&amp;D in TypeScript Playwright. All three run nightly on
+              Jenkins across two servers, with a shared daily report and step-level traceability to the
+              validation documents.
             </p>
 
             <h4 id="ard">Analytical R&amp;D (ARD): Java Selenium</h4>
             <ul>
+              <li>Started on my own initiative: in May 2026 I assessed the existing ARD suite and wrote the rebuild proposal (the writing AI-assisted). When higher-ups suggested a record-and-playback tool (Katalon Recorder), I evaluated it, showed recorded locators side by side with page objects, and recommended against it; the team went with page objects</li>
               <li>First 8 weeks by hand, before any AI: extended the team's Java Selenium framework for an Angular/PrimeNG app across 5 modules and 15 end-to-end test cases (the framework stood at about 17k lines of code)</li>
               <li>Extended the team's Java Selenium framework for ARD: UI-map and action classes that mirror each other across 7 modules, and script classes that hold no locators</li>
               <li>Refactored the core utility class by about 15% (2,321 → 1,978 lines) and added a shared base test class to remove repeated setup</li>
@@ -46,7 +48,7 @@
               <li>The suite runs nightly in about 2 hours, against an estimated 3+ working days by hand</li>
               <li>Eliminated persistent timing failures with a wait strategy that holds execution until preloaders clear and the app's own XHR/fetch traffic goes quiet. Only 2 fixed sleeps remain in ~30k lines of code</li>
               <li>Built, with Claude Code, a failure diagnosis that records where a test stopped, the element's state and the likely cause (failed server call, alert, spinner, hidden or missing element, stale data). Each failure is then sorted into app, setting, data, script or environment causes</li>
-              <li>Traced a nightly drop from ~95% passing to ~80% failing to an unannounced database change</li>
+              <li>Traced a sudden nightly collapse to an unannounced database change</li>
             </ul>
 
             <h4 id="frd">Formulation R&amp;D (FRD): TypeScript Playwright, AI-assisted, 22 Oct – 30 Nov 2026</h4>
@@ -60,13 +62,14 @@
               <li>New test cases join the nightly run one a day, so a failure always points to a single change, and an app-check gate skips the suite when the server is down instead of reporting 40 failures</li>
             </ul>
 
-            <h4>Environment, CI/CD and data</h4>
+            <h4 id="ci">Environment, CI/CD and data</h4>
             <ul>
               <li>Sole owner of the automation server (WAR deployments, post-release database changes) and the PostgreSQL test state: a documented baseline-and-restore procedure in ARD, and approved prerequisite-only database setup in FRD. Migrated the test environment to a new Windows 11 server by restoring the PostgreSQL tenant data</li>
-              <li>Maintain two nightly Jenkins pipeline-as-code jobs, each with a pre-run application health check, JUnit publishing, report archiving and 7-day clean-up</li>
-              <li>Built, with Claude Code, daily reports for both suites in one shared format, merging run results with the test plan and defect registers into per-test-case pages with step screenshots, known-defect tracking and run-to-run trends</li>
+              <li>At management's request, designed and ran six nightly Jenkins pipeline jobs (scripts written with Claude Code): ARD, FRD and CRD each tested on the automation server (code from GitLab) and on the development server (a self-contained package: portable Node.js and Chromium, or a jar for ARD), staggered through the night. Each job has a pre-run application health check, JUnit publishing, report archiving and 7-day clean-up</li>
+              <li>Built, with Claude Code, daily reports for all three suites in one shared format, plus a one-page cross-module Daily Overview per server, rebuilt after every job, merging run results with the test plan and defect registers into per-test-case pages with step screenshots, known-defect tracking and run-to-run trends</li>
               <li>Directed AI-built performance-test data generation through the application's API: bulk records created in resumable runs, checked with read-only database queries and reported as CSV</li>
             </ul>
+            <a class="section-link" href="ci-pipeline.html">How the nightly pipeline works</a>
 
             <h4>AI-assisted engineering (Claude Code)</h4>
             <ul>
@@ -107,7 +110,7 @@
               <li>Set up Claude Code as an orchestrator with role agents: a "Main" session plans each task and hands it to one of six agents (coder, live-app explorer, failure triage, test-case converter, reporter, rule auditor), with my approval at each step</li>
               <li>Each agent runs on a model and effort level matched to its job: the strongest model writes code and audits the rules, lighter ones explore, triage and report</li>
               <li>Hard rules are enforced by hooks and permissions, not by trust: the AI never sees a password, runs tests only through one wrapper, can't force-push, and asks before any change to its own rulebook</li>
-              <li>All 81 test cases are converted from the validation documents to JSON by a tool, never typed by hand, and each spec is checked step by step against its JSON. 3 automated and on the nightly run in the first week</li>
+              <li>All 81 test cases are converted from the validation documents to JSON by a tool, never typed by hand, and each spec is checked step by step against its JSON. 8 automated so far (230 steps), running nightly on both servers</li>
             </ul>
           </div>
         </div>
@@ -156,7 +159,7 @@
             <div class="case">
               <h3>Nightly pass rate collapsed overnight</h3>
               <dl>
-                <dt>Problem</dt><dd>The nightly run dropped from ~95% passing to ~80% failing.</dd>
+                <dt>Problem</dt><dd>The nightly run collapsed overnight, with most tests failing.</dd>
                 <dt>Cause</dt><dd>Traced to an unannounced database change, not to the tests.</dd>
               </dl>
             </div>
