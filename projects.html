@@ -65,11 +65,10 @@
             <h4 id="ci">Environment, CI/CD and data</h4>
             <ul>
               <li>Sole owner of the automation server (WAR deployments, post-release database changes) and the PostgreSQL test state: a documented baseline-and-restore procedure in ARD, and approved prerequisite-only database setup in FRD. Migrated the test environment to a new Windows 11 server by restoring the PostgreSQL tenant data</li>
-              <li>At management's request, designed and ran six nightly Jenkins pipeline jobs (scripts written with Claude Code): ARD, FRD and CRD each tested on the automation server (code from GitLab) and on the development server (a self-contained package: portable Node.js and Chromium, or a jar for ARD), staggered through the night. Each job has a pre-run application health check, JUnit publishing, report archiving and 7-day clean-up</li>
+              <li>At management's request, designed and ran six nightly Jenkins pipeline jobs (scripts written with Claude Code): ARD, FRD and CRD each tested on the automation server (code from GitLab) and on the development server (a self-contained package: portable Node.js and Chromium, or a jar for ARD), staggered through the night. Each job has a pre-run application health check, JUnit publishing, report archiving and 7-day clean-up. <a class="inline-link" href="ci-pipeline.html">See how the pipeline runs</a></li>
               <li>Built, with Claude Code, daily reports for all three suites in one shared format, plus a one-page cross-module Daily Overview per server, rebuilt after every job, merging run results with the test plan and defect registers into per-test-case pages with step screenshots, known-defect tracking and run-to-run trends</li>
               <li>Directed AI-built performance-test data generation through the application's API: bulk records created in resumable runs, checked with read-only database queries and reported as CSV</li>
             </ul>
-            <a class="section-link" href="ci-pipeline.html">How the nightly pipeline works</a>
 
             <h4>AI-assisted engineering (Claude Code)</h4>
             <ul>
