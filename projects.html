@@ -23,9 +23,20 @@
     </nav>
     <div class="container">
       <p class="page-subtitle">Professional experience and personal projects</p>
+      <nav class="page-toc" aria-label="On this page">
+        <span class="page-toc-label">On this page</span>
+        <a href="#chemiasoft">ChemiaSoft</a>
+        <a href="#crd">Chemistry R&amp;D</a>
+        <a href="#problems-solved">Problems I've solved</a>
+        <a href="#traceability">Traceability</a>
+        <a href="#dumbbell-diary">Dumbbell Diary</a>
+        <a href="#ay-tech">AY-Tech</a>
+        <a href="#speridian">Speridian</a>
+        <a href="#early-career">Early career</a>
+      </nav>
       <section class="projects">
 
-        <div class="project">
+        <div class="project" id="chemiasoft">
           <div class="project-content">
             <span class="status-chip status-chip--running">Current</span>
             <h2>ChemiaSoft — Automation Engineer</h2>
@@ -37,7 +48,7 @@
               validation documents.
             </p>
 
-            <h4 id="ard">Analytical R&amp;D (ARD): Java Selenium</h4>
+            <h4 id="ard"><span class="mod-tag mod-ard">ARD</span>Analytical R&amp;D (ARD): Java Selenium</h4>
             <ul>
               <li>Started on my own initiative: in May 2026 I assessed the existing ARD suite and wrote the rebuild proposal (the writing AI-assisted). When higher-ups suggested a record-and-playback tool (Katalon Recorder), I evaluated it, showed recorded locators side by side with page objects, and recommended against it; the team went with page objects</li>
               <li>First 8 weeks by hand, before any AI: extended the team's Java Selenium framework for an Angular/PrimeNG app across 5 modules and 15 end-to-end test cases (the framework stood at about 17k lines of code)</li>
@@ -51,7 +62,7 @@
               <li>Traced a sudden nightly collapse to an unannounced database change</li>
             </ul>
 
-            <h4 id="frd">Formulation R&amp;D (FRD): TypeScript Playwright, AI-assisted, 22 Oct – 30 Nov 2026</h4>
+            <h4 id="frd"><span class="mod-tag mod-frd">FRD</span>Formulation R&amp;D (FRD): TypeScript Playwright, AI-assisted, 22 Oct – 30 Nov 2026</h4>
             <ul>
               <li>Directed a new TypeScript Playwright framework in 5½ weeks, designed from the ARD project's rules: page and action classes per module, composed through fixtures, and specs that hold no locators or logic. About 36k lines across 11 modules, 115 commits</li>
               <li>Directed a Word-to-JSON converter that turned the vendor functional test and OQ validation documents into 42 JSON test cases (2,180 steps), wording kept exactly, with no retyping</li>
@@ -65,7 +76,7 @@
             <h4 id="ci">Environment, CI/CD and data</h4>
             <ul>
               <li>Sole owner of the automation server (WAR deployments, post-release database changes) and the PostgreSQL test state: a documented baseline-and-restore procedure in ARD, and approved prerequisite-only database setup in FRD. Migrated the test environment to a new Windows 11 server by restoring the PostgreSQL tenant data</li>
-              <li>At management's request, designed and ran six nightly Jenkins pipeline jobs (scripts written with Claude Code): ARD, FRD and CRD each tested on the automation server (code from GitLab) and on the development server (a self-contained package: portable Node.js and Chromium, or a jar for ARD), staggered through the night. Each job has a pre-run application health check, JUnit publishing, report archiving and 7-day clean-up. <a class="inline-link" href="ci-pipeline.html">See how the pipeline runs</a></li>
+              <li>At management's request, designed and ran six nightly Jenkins pipeline jobs (scripts written with Claude Code): ARD, FRD and CRD each tested on the automation server (code from GitLab) and on the development server (a self-contained package: portable Node.js and Chromium, or a jar for ARD), staggered through the night. Each job has a pre-run application health check, JUnit publishing, report archiving and 7-day clean-up. <a href="ci-pipeline.html">See how the pipeline runs</a></li>
               <li>Built, with Claude Code, daily reports for all three suites in one shared format, plus a one-page cross-module Daily Overview per server, rebuilt after every job, merging run results with the test plan and defect registers into per-test-case pages with step screenshots, known-defect tracking and run-to-run trends</li>
               <li>Directed AI-built performance-test data generation through the application's API: bulk records created in resumable runs, checked with read-only database queries and reported as CSV</li>
             </ul>
@@ -77,7 +88,7 @@
             </ul>
             <a class="section-link" href="ai-qa.html">How I work with AI</a>
 
-            <h4 id="mes">MES (manufacturing execution system), Feb – Apr 2026: Java Selenium, by hand, no AI</h4>
+            <h4 id="mes"><span class="mod-tag mod-mes">MES</span>MES (manufacturing execution system), Feb – Apr 2026: Java Selenium, by hand, no AI</h4>
             <ul>
               <li>Co-developed the Selenium/TestNG suite for the Packaging and Warehouse apps (56 test cases, ~1,260 steps), starting from a framework a teammate had built for another project and working on it in parallel with him, before moving on to ARD</li>
               <li>Designed and automated 11 end-to-end test cases: Master Record return, new version, clone, search and discard; warehouse line clearance across batches; skipping, cancelling and rejecting line clearance; spilled-material dispensing; dispensing-note cancellation; login and password change</li>
@@ -98,7 +109,7 @@
         <div class="project" id="crd">
           <div class="project-content">
             <span class="status-chip status-chip--running">In progress</span>
-            <h2>Chemistry R&amp;D (CRD) at ChemiaSoft</h2>
+            <h2><span class="mod-tag mod-crd">CRD</span>Chemistry R&amp;D (CRD) at ChemiaSoft</h2>
             <p><i>Started December 2026</i></p>
             <p>
               The third sister module after Analytical and Formulation R&amp;D. The three work in tandem:
@@ -270,7 +281,7 @@
           </div>
         </div>
 
-        <div class="project">
+        <div class="project" id="ay-tech">
           <div class="project-content">
             <span class="status-chip">Completed</span>
             <h2>AY-Tech — Test Automation Trainee</h2>
@@ -289,7 +300,7 @@
           </div>
         </div>
 
-        <div class="project">
+        <div class="project" id="speridian">
           <div class="project-content">
             <span class="status-chip">Completed</span>
             <h2>Speridian Technologies (incl. BenefitAlign) — Validation Associate, then Test Associate</h2>
